@@ -1,0 +1,272 @@
+@import "tailwindcss";
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2'),
+       url('/fonts/Vazirmatn-Bold.woff') format('woff');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap; /* باعث می‌شود متن فوراً نمایش داده شود و فونت بعداً لود شود */
+}
+
+    /*استایل های navbar*/
+    /*انیمیشن برای navbar*/
+    @keyframes slideDown { 0% { top: -120px; } 100% { top: 20px; } }
+   
+    .navbar {
+      animation: slideDown 1s ease-out forwards;
+      position: absolute;
+      z-index: 30;
+    }
+
+    .dropdown-content {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, opacity 0.5s ease;
+    }
+
+    .dropdown.open .dropdown-content {
+      max-height: 500px;
+      opacity: 1;
+    }
+
+    .dropdown-content a {
+      color: #333;
+      padding: 10px 16px;
+      text-decoration: none;
+      display: block;
+      font-size: 13px;
+      font-family: "Vazirmatn", "Tahoma", sans-serif;
+      font-weight: 600;
+      line-height: 1.6;
+      text-align: center;
+      border-bottom: none;
+      transition: 0.3s ease, transform 0.2s ease;
+    }
+
+    .dropdown-content a:hover { background-color: #fbbf24; color: white; transform: translateX(-2px); }
+
+    @media (max-width: 992px) { .menu a { font-size: 12px; padding: 5px 10px; margin-left: 10px; } }
+    @media (max-width: 768px) { .menu { display: none !important; } .navbar { width: 90%; } .navbar .container { padding: 3px 10px; } .navbar span { font-size: 19px; } }
+    @media (max-width: 600px) { .navbar { width: 95%; } .navbar .container { padding: 6px 16px; } .navbar span { font-size: 13px; } }
+/*پایان استایل navbar*/
+
+
+/*بخش ویدیو*/
+ @keyframes slideInVideoFromLeft {
+      0% { transform: translateX(-100%); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+
+    .video-wrapper {
+      max-width: 390px;
+      margin: 140px 20px 40px 40px;
+      border-radius: 20px;
+      zoom: 90%;
+      margin-left: 220px;
+      margin-top: 160px;
+      overflow: hidden;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+      position: relative;
+      animation: slideInVideoFromLeft 1s ease-out forwards;
+    }
+
+    video#promo-video {
+      width: 100%;
+      border-radius: 20px;
+      display: block;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+    }
+
+    .play-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 70px;
+      height: 70px;
+      cursor: pointer;
+      animation: pulseGlow 2.5s ease-in-out infinite;
+      filter: drop-shadow(0 0 6px #fbbf24);
+      user-select: none;
+      z-index: 10;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 0 #fbbf24); opacity: 1; }
+      50% { filter: drop-shadow(0 0 18px #fbbf24); opacity: 0.85; }
+    }
+
+   
+    @media (max-width: 1300px) {
+      .video-wrapper {
+        margin: 20px auto 40px auto;
+        max-width: 90%;
+        zoom: 100%;
+        margin-left: 10;
+        margin-top: 20px;
+        width: 60%;
+      }
+    }
+   /*پایان بخش*/
+
+
+    @keyframes slideInFromLeft {
+      0% { transform: translateX(-100%); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+
+   /*متن*/
+    .main-text {
+      max-width: 600px;
+      margin: 100px 20px 30px 40px;
+      font-weight: 900;
+      font-size: 52px;
+      color: #2d4469;
+      
+      line-height: 1.3;
+      text-align: right;
+      margin-left: 20px;
+      margin-bottom: -110px;
+      margin-top: 200px;
+       font-family: 'Vazirmatn', sans-serif;
+      animation: slideInFromLeft 1s ease-out forwards;
+    }
+    /*پایان بخش متن*/
+
+    .main-text .orange { color: #f59e0b; }
+
+    
+    .right-side-container {
+      position: absolute;
+      top: 150px;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 18px;
+      z-index: 20;
+      padding-right: 0;
+      user-select: none;
+      justify-content: center;
+    }
+
+    /* تاج */
+    .crown {
+      position: relative;
+      width: 650px;
+      margin-right: 50px; z-index: 5;
+      animation: crownGlowInitial 2s ease forwards, crownSwing 6s ease-in-out 2s infinite, crownFadeIn 2s ease-out forwards;
+      transform-origin: center bottom;
+      cursor: default;
+    }
+
+    /* انیمیشن برای نشون دادن شدن تاج */
+    @keyframes crownFadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+
+    /* سایر انیمیشن‌ها */
+    @keyframes crownGlowInitial {
+      0% { filter: drop-shadow(0 0 0 #f59e0b); opacity: 0.6; }
+      50% { filter: drop-shadow(0 0 25px #fbbf24); opacity: 1; }
+      100% { filter: drop-shadow(0 0 6px #f59e0b); opacity: 1; }
+    }
+
+    @keyframes crownSwing {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(4deg); }
+      50% { transform: rotate(0deg); }
+      75% { transform: rotate(-4deg); }
+    }
+
+    .hand {
+      width: 650px;
+      margin-right: 0;
+      cursor: default;
+       z-index: 5;
+      transform: translateX(150%);
+      opacity: 0;
+      
+      animation: handSlideIn 1.2s ease 0.1s forwards;
+    }
+
+    @keyframes handSlideIn {
+      0% { transform: translateX(150%); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+
+  
+    @media (max-width: 1300px) {
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0 10px;
+      }
+
+      .main-text {
+        margin-top: 200px;
+        font-size: 40px;
+        font-weight: 900;
+        text-align: center;
+        max-width: 90%;
+         font-family: 'Vazirmatn', sans-serif;
+        margin-top: 25px;
+        margin-bottom: 20px;
+      }
+
+      .right-side-container {
+        position: relative;
+        top: auto;
+        right: auto;
+        margin-top: 130px;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+      }
+
+      .crown{
+        width: 85%;
+        margin: 0;
+         z-index: 5;
+        transform: none;
+        margin-top: 50px;
+        margin-right: 11px;
+        animation: crownGlowInitial 2s ease forwards, crownSwing 6s ease-in-out 2s infinite;
+        object-fit: contain;
+      }
+
+      .hand {
+        width: 100%;
+        margin: 0;
+         z-index: 5;
+        transform: none;
+        margin-top: 50px;
+        margin-right: -25px;
+        animation: crownGlowInitial 2s ease forwards, crownSwing 6s ease-in-out 2s infinite;
+        object-fit: contain;
+      }
+
+      .video-wrapper {
+        margin: 20px auto 40px auto;
+        max-width: 90%;
+        zoom: 100%;
+        margin-left: 10;
+        margin-top: 20px;
+        width: 60%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .main-text {
+        font-size: 20px;
+         font-family: 'Vazirmatn', sans-serif;
+         font-weight: 900;
+        margin: 20px 10px;
+        text-align: center;
+      }
+      .crown, .hand { z-index: 5; width: 90%; }
+    }
+
+
+    
